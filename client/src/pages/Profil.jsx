@@ -7,7 +7,6 @@ import {
 import { useAuth } from '../contexts/AuthContext';
 import { fetchProfileStats, updateAvatar } from '../api/profile';
 import { uploadImage } from '../api/upload';
-import { useDensity } from '../hooks/useDensity';
 import { useTheme } from '../hooks/useTheme';
 import { Card, Eyebrow, SectionLabel, Button } from '../components/ui';
 import { useToast } from '../contexts/ToastContext';
@@ -15,7 +14,6 @@ import ConfirmDialog from '../components/ConfirmDialog';
 
 export default function Profil() {
   const { user, logout } = useAuth();
-  const [density, setDensity] = useDensity();
   const [theme, setTheme] = useTheme();
   const [stats, setStats] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -245,13 +243,6 @@ export default function Profil() {
             </div>
           </Card>
 
-          <Card className="p-5">
-            <p className="text-sm font-semibold mb-3">Densité d'affichage</p>
-            <div className="grid grid-cols-2 gap-2.5">
-              <ToggleOption label="Confortable" value="comfortable" current={density} onChange={setDensity} />
-              <ToggleOption label="Compact" value="compact" current={density} onChange={setDensity} />
-            </div>
-          </Card>
         </div>
       </section>
 

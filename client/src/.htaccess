@@ -1,0 +1,8 @@
+RewriteEngine On
+
+RewriteCond %{HTTP:X-Forwarded-Proto} !https
+RewriteCond %{HTTPS} !on
+RewriteRule ^(.*) https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+RewriteCond %{HTTP_HOST} ^www\.julienmichaux\.com [NC]
+RewriteRule (.*) https://julienmichaux.com/$1 [L,R=301]
