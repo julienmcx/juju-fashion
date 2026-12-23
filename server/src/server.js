@@ -82,6 +82,24 @@ app.use((err, req, res, next) => {
   return res.status(400).json({ error: err.message || 'Requête invalide' });
 });
 
+if (process.env.NODE_ENV === 'production') {
+  const clientDist = path.join(__dirname, '..', '..', 'client', 'dist');
+  const landingDir = path.join(__dirname, '..', '..', 'landing');
+
+  app.get('/', (req, res) => {
+    res.sendFile(path.join(landingDir, 'index.html'));
+  });
+  app.use('/favicon.svg', express.static(path.join(landingDir, 'favicon.svg')));
+  app.use(express.static(clientDist, { index: false }));
+
+  // Fallback SPA (Express 5 : app.use au lieu de app.get('*'))
+  app.use((req, res, next) => {
+    if (req.method !== 'GET') return next();
+    if (req.path.startsWith('/api') || req.path.startsWith('/uploads')) return next();
+    res.sendFile(path.join(clientDist, 'index.html'));
+  });
+}
+
 app.listen(PORT, () => {
   console.log(`Juju API running on http://localhost:${PORT}`);
 });
