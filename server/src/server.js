@@ -6,6 +6,10 @@ const cors = require('cors');
 const app = express();
 const PORT = process.env.PORT || 3001;
 
+// Derrière Passenger/Apache : faire confiance au premier proxy pour que req.ip
+// soit l'IP réelle du visiteur (indispensable au rate limiting).
+app.set('trust proxy', 1);
+
 // Fail-fast : sans JWT_SECRET, toute l'authentification est cassée/non sécurisée.
 if (!process.env.JWT_SECRET) {
   console.error('[CONFIG] JWT_SECRET manquant — arrêt. Définis-le dans ton .env.');
